@@ -1,0 +1,169 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "PUR-REC-.####",
+ "creation": "2026-01-07 14:17:56.742451",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_swap",
+  "supplier",
+  "company",
+  "column_break_fmxw",
+  "date",
+  "required_by",
+  "section_break_mfiu",
+  "table_items",
+  "total_qty",
+  "total_amt",
+  "section_break_muwf",
+  "shipping_address",
+  "shipping_contact",
+  "ref_doctype",
+  "ref_purchase_order",
+  "column_break_oczm",
+  "billing_address",
+  "billing_contact",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_swap",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Purchase Receipt",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Suppliers",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_fmxw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "fieldname": "required_by",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Required By"
+  },
+  {
+   "fieldname": "section_break_mfiu",
+   "fieldtype": "Section Break",
+   "label": "Items Added"
+  },
+  {
+   "fieldname": "total_qty",
+   "fieldtype": "Float",
+   "label": "Total Qty",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "total_amt",
+   "fieldtype": "Currency",
+   "label": "Total Amt",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "section_break_muwf",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "shipping_address",
+   "fieldtype": "Small Text",
+   "label": "Shipping Address"
+  },
+  {
+   "fieldname": "shipping_contact",
+   "fieldtype": "Phone",
+   "label": "Shipping Contact"
+  },
+  {
+   "fieldname": "ref_doctype",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "column_break_oczm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "billing_address",
+   "fieldtype": "Small Text",
+   "label": "Billing Address"
+  },
+  {
+   "fieldname": "billing_contact",
+   "fieldtype": "Phone",
+   "label": "Billing Contact"
+  },
+  {
+   "fieldname": "ref_purchase_order",
+   "fieldtype": "Dynamic Link",
+   "label": "Purchase Order",
+   "options": "ref_doctype"
+  },
+  {
+   "fieldname": "table_items",
+   "fieldtype": "Table",
+   "label": "table_items",
+   "options": "Items Available"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-01-08 16:08:57.903284",
+ "modified_by": "Administrator",
+ "module": "ERP duplicate App",
+ "name": "Purchase Receipt",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

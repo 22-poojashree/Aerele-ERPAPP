@@ -137,13 +137,33 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	# "*": {
+	# 	"on_update": "method",
+	# 	"on_cancel": "method",
+	# 	"on_trash": "method"
+	# }
+    "Purchase Order": {
+        "validate": "erpapp.erp_duplicate_app.doctype.purchase_order.purchase_order.calculate_totalAmount",
+		# "on_cancel":"erpapp.erp_duplicate_app.doctype.purchase_order.purchase_order.delete_item_bin"
+    },
+    "Purchase Invoice":{
+        "on_cancel":"erpapp.erp_duplicate_app.doctype.purchase_invoice.purchase_invoice.cancel_purchase",
+    },
+    "Sales Order": {
+        "validate": "erpapp.erp_duplicate_app.doctype.sales_order.sales_order.calculate_totalAmount",
+        # "on_submit":"erpapp.erp_duplicate_app.doctype.sales_order.sales_order.sales_item_count",
+        # "on_cancel":"erpapp.erp_duplicate_app.doctype.sales_order.sales_order.cancel_sale"
+    },
+    "Sales Invoice":{
+        # "on_submit":"erpapp.erp_duplicate_app.doctype.sales_invoice.sales_invoice.sales_item_count",
+        "on_cancel":"erpapp.erp_duplicate_app.doctype.sales_invoice.sales_invoice.cancel_sale",
+    },
+    "Payment Entry":{
+        # "on_submit":"erpapp.erp_duplicate_app.doctype.payment_entry.payment_entry.after_submit_fetch_values",
+    }
+}
+
 
 # Scheduled Tasks
 # ---------------
